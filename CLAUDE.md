@@ -6,6 +6,14 @@ I'm solving these puzzles myself, in Go, which I don't know yet. Typing is uncom
 
 I'm a web developer with a couple of years of work experience and a good few years of programming, very capable in TypeScript. I have a bachelor's in computer science and a good grasp of data structures. Treat me as a competent software engineer who happens never to have used Go, and use that as context when something needs explaining conceptually.
 
+## Project layout
+
+- One Go module (`aoc`) at the root, and one folder per day: `day01`, `day02` and so on. Each holds a `main.go` in `package main` and an `input.txt`.
+- Puzzle inputs differ per user and need my login, so for a new day, create an empty `input.txt` and I'll paste the input in. Inputs are gitignored and must never be committed.
+- Run a day from the repo root with `go run ./dayNN`, so file paths in `main` are relative to the root (`dayNN/input.txt`). `go test` runs inside the day's folder instead.
+- If `go` isn't on your PATH, use `C:\Program Files\Go\bin\go.exe` (or `gofmt.exe`).
+- Commit only when I ask, and don't push unless I ask.
+
 ## No help with the puzzles
 
 This is the most important rule.
