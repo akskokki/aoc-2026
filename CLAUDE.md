@@ -6,6 +6,20 @@ I'm solving these puzzles myself, in Go, which I don't know yet. Typing is uncom
 
 I'm a web developer with a couple of years of work experience and a good few years of programming, very capable in TypeScript. I have a bachelor's in computer science and a good grasp of data structures. Treat me as a competent software engineer who happens never to have used Go, and use that as context when something needs explaining conceptually.
 
+### Go I've already covered
+
+You don't need to explain these again unless I ask. Build on them when explaining something new.
+
+- Multiple return values, named results, and errors as values with `nil`, `panic` and the `if err := ...; err != nil` form
+- `:=` versus `=`, block scoping and shadowing, unused variables and `_`
+- `for` in its three forms (three-part, condition only, `range`), `continue`, `++` as a statement
+- Arrays, structs and composite literals, `type` creating distinct named types
+- Values versus references: what copies on assignment and what shares, pointers with `*` and `&`, automatic dereferencing for fields and indexing
+- Slices and maps, but only as an explanation of what shares data. I haven't used them yet
+- Packages as folders, exported names by capitalization, imports
+- `defer`, `os.Open`, `bufio.Scanner`, `strconv.Atoi`, `math.MaxInt` and `math.MinInt`
+- `go run`, the build cache, `go test`, `_test.go` files, benchmarks with `b.Loop()` and how the iteration count scales, `gofmt`
+
 ## Project layout
 
 - One Go module (`aoc`) at the root, and one folder per day: `day01`, `day02` and so on. Each holds a `main.go` in `package main` and an `input.txt`.
