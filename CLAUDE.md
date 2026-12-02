@@ -28,4 +28,5 @@ This is the most important rule.
 - Getting the Go right (syntax, declarations, imports, formatting) is your part. If what I said doesn't work in Go, tell me what Go requires, without redesigning it.
 - If what I said could mean two different things for what the code does, ask me. Don't choose based on what would solve the puzzle.
 - Expect dictation errors. Read through obvious mishearings, and ask when you can't tell.
+- All Go code is formatted with `gofmt`. Run `gofmt -w` on every Go file you edit. A pre-commit hook in `.githooks` rejects unformatted files. Don't bypass it with `--no-verify`.
 - If I ask you to run the code, show me the output or error as it is. Explain compiler errors in terms of Go. Don't diagnose wrong answers.

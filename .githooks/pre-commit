@@ -1,0 +1,24 @@
+#!/bin/sh
+# Rejects the commit if any staged Go file isn't formatted with gofmt.
+# Enable in a new clone with: git config core.hooksPath .githooks
+
+gofmt=$(command -v gofmt || command -v "/c/Program Files/Go/bin/gofmt.exe")
+if [ -z "$gofmt" ]; then
+	echo "pre-commit: gofmt not found, is Go installed?" >&2
+	exit 1
+fi
+
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.go' | {
+	failed=0
+	while IFS= read -r -d '' file; do
+		# Check the staged contents, which can differ from the file on disk.
+		if ! unformatted=$(git show ":$file" | "$gofmt" -l); then
+			echo "pre-commit: gofmt can't parse $file" >&2
+			failed=1
+		elif [ -n "$unformatted" ]; then
+			echo "pre-commit: $file isn't formatted, run: gofmt -w \"$file\"" >&2
+			failed=1
+		fi
+	done
+	exit $failed
+}

@@ -1,0 +1,3 @@
+# gofmt writes LF, so check these out with LF on Windows too.
+*.go text eol=lf
+/.githooks/* text eol=lf
