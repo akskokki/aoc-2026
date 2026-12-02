@@ -37,8 +37,7 @@ func totalDistance(input io.Reader) int {
 		if !ok {
 			continue
 		}
-		distance := (value-position+5)%6 + 1
-		total += distance
+		total += distance(position, value)
 		position = value
 	}
 	if err := scanner.Err(); err != nil {
@@ -73,19 +72,20 @@ func rearrangedTotalDistance(input io.Reader) int {
 		panic(err)
 	}
 
-	position := 6
+	position := 0
 	total := 0
 
-	total += 6 * counts[0]
-
-	for value := 5; value >= 1; value-- {
+	for _, value := range [6]int{0, 5, 4, 3, 2, 1} {
 		if counts[value] == 0 {
 			continue
 		}
-		total += 6 * (counts[value] - 1)
-		total += value - position + 6
+		total += distance(position, value) + 6*(counts[value]-1)
 		position = value
 	}
 
 	return total
+}
+
+func distance(from, to int) int {
+	return (to-from+5)%6 + 1
 }
