@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestExamples(t *testing.T) {
+func TestTotalDistance(t *testing.T) {
 	examples := []struct {
 		program string
 		want    int
@@ -19,6 +19,27 @@ func TestExamples(t *testing.T) {
 	for _, example := range examples {
 		t.Run(example.program, func(t *testing.T) {
 			got := totalDistance(strings.NewReader(example.program))
+			if got != example.want {
+				t.Errorf("got %d, want %d", got, example.want)
+			}
+		})
+	}
+}
+
+func TestRearrangedTotalDistance(t *testing.T) {
+	examples := []struct {
+		program string
+		want    int
+	}{
+		{"rybryb", 32},
+		{"vrvbvg", 33},
+		{"groovyyoyo", 55},
+		{"roygbvroygbvroygbv", 103},
+	}
+
+	for _, example := range examples {
+		t.Run(example.program, func(t *testing.T) {
+			got := rearrangedTotalDistance(strings.NewReader(example.program))
 			if got != example.want {
 				t.Errorf("got %d, want %d", got, example.want)
 			}
