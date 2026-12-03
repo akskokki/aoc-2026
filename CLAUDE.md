@@ -27,6 +27,7 @@ You don't need to explain these again unless I ask. Build on them when explainin
 - Run a day from the repo root with `go run ./dayNN`, so file paths in `main` are relative to the root (`dayNN/input.txt`). `go test` runs inside the day's folder instead.
 - If `go` isn't on your PATH, use `C:\Program Files\Go\bin\go.exe` (or `gofmt.exe`).
 - Commit only when I ask, and don't push unless I ask.
+- Commits for a day's work use the day as a prefix, like a Conventional Commits type: `day 2: pull the distance formula into a shared function`. After the colon comes a short lowercase imperative saying what the commit does. Commits made before this rule don't follow it and stay as they are.
 
 ## No help with the puzzles
 
