@@ -7,6 +7,15 @@ import (
 	"os"
 )
 
+var values = map[string]int{
+	"r": 0,
+	"o": 1,
+	"y": 2,
+	"g": 3,
+	"b": 4,
+	"v": 5,
+}
+
 func main() {
 	file, err := os.Open("day02/input.txt")
 	if err != nil {
@@ -18,15 +27,6 @@ func main() {
 }
 
 func totalDistance(input io.Reader) int {
-	values := map[string]int{
-		"r": 0,
-		"o": 1,
-		"y": 2,
-		"g": 3,
-		"b": 4,
-		"v": 5,
-	}
-
 	position := 0
 	total := 0
 
@@ -48,15 +48,6 @@ func totalDistance(input io.Reader) int {
 }
 
 func rearrangedTotalDistance(input io.Reader) int {
-	values := map[string]int{
-		"r": 0,
-		"o": 1,
-		"y": 2,
-		"g": 3,
-		"b": 4,
-		"v": 5,
-	}
-
 	var counts [6]int
 
 	scanner := bufio.NewScanner(input)
