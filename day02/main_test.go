@@ -18,7 +18,7 @@ func TestTotalDistance(t *testing.T) {
 
 	for _, example := range examples {
 		t.Run(example.program, func(t *testing.T) {
-			got := totalDistance(strings.NewReader(example.program))
+			got := totalDistance(parse(strings.NewReader(example.program)))
 			if got != example.want {
 				t.Errorf("got %d, want %d", got, example.want)
 			}
@@ -39,7 +39,7 @@ func TestRearrangedTotalDistance(t *testing.T) {
 
 	for _, example := range examples {
 		t.Run(example.program, func(t *testing.T) {
-			got := rearrangedTotalDistance(strings.NewReader(example.program))
+			got := rearrangedTotalDistance(parse(strings.NewReader(example.program)))
 			if got != example.want {
 				t.Errorf("got %d, want %d", got, example.want)
 			}

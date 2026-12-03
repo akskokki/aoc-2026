@@ -23,12 +23,13 @@ func main() {
 	}
 	defer file.Close()
 
-	fmt.Println(rearrangedTotalDistance(file))
+	program := parse(file)
+	fmt.Println(totalDistance(program))
+	fmt.Println(rearrangedTotalDistance(program))
 }
 
-func totalDistance(input io.Reader) int {
-	position := 0
-	total := 0
+func parse(input io.Reader) []int {
+	var program []int
 
 	scanner := bufio.NewScanner(input)
 	scanner.Split(bufio.ScanRunes)
@@ -37,30 +38,31 @@ func totalDistance(input io.Reader) int {
 		if !ok {
 			continue
 		}
-		total += distance(position, value)
-		position = value
+		program = append(program, value)
 	}
 	if err := scanner.Err(); err != nil {
 		panic(err)
+	}
+
+	return program
+}
+
+func totalDistance(program []int) int {
+	position := 0
+	total := 0
+
+	for _, value := range program {
+		total += distance(position, value)
+		position = value
 	}
 
 	return total
 }
 
-func rearrangedTotalDistance(input io.Reader) int {
+func rearrangedTotalDistance(program []int) int {
 	var counts [6]int
-
-	scanner := bufio.NewScanner(input)
-	scanner.Split(bufio.ScanRunes)
-	for scanner.Scan() {
-		value, ok := values[scanner.Text()]
-		if !ok {
-			continue
-		}
+	for _, value := range program {
 		counts[value]++
-	}
-	if err := scanner.Err(); err != nil {
-		panic(err)
 	}
 
 	position := 0
