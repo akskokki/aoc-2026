@@ -5,16 +5,10 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 )
 
-var values = map[string]int{
-	"r": 0,
-	"o": 1,
-	"y": 2,
-	"g": 3,
-	"b": 4,
-	"v": 5,
-}
+const cycle = "roygbv"
 
 func main() {
 	file, err := os.Open("day02/input.txt")
@@ -23,62 +17,63 @@ func main() {
 	}
 	defer file.Close()
 
-	program := parse(file)
-	fmt.Println(totalDistance(program))
-	fmt.Println(rearrangedTotalDistance(program))
+	targets := parse(file)
+	fmt.Println(totalDistance(targets))
+	fmt.Println(rearrangedTotalDistance(targets))
 }
 
 func parse(input io.Reader) []int {
-	var program []int
+	var targets []int
 
 	scanner := bufio.NewScanner(input)
 	scanner.Split(bufio.ScanRunes)
 	for scanner.Scan() {
-		value, ok := values[scanner.Text()]
-		if !ok {
+		target := strings.Index(cycle, scanner.Text())
+		if target == -1 {
 			continue
 		}
-		program = append(program, value)
+		targets = append(targets, target)
 	}
 	if err := scanner.Err(); err != nil {
 		panic(err)
 	}
 
-	return program
+	return targets
 }
 
-func totalDistance(program []int) int {
+func totalDistance(targets []int) int {
 	position := 0
 	total := 0
 
-	for _, value := range program {
-		total += distance(position, value)
-		position = value
+	for _, target := range targets {
+		total += distance(position, target)
+		position = target
 	}
 
 	return total
 }
 
-func rearrangedTotalDistance(program []int) int {
-	var counts [6]int
-	for _, value := range program {
-		counts[value]++
+func rearrangedTotalDistance(targets []int) int {
+	var counts [len(cycle)]int
+	for _, target := range targets {
+		counts[target]++
 	}
 
 	position := 0
 	total := 0
 
-	for _, value := range [6]int{0, 5, 4, 3, 2, 1} {
-		if counts[value] == 0 {
+	furthestFirst := [...]int{0, 5, 4, 3, 2, 1}
+	for _, target := range furthestFirst {
+		if counts[target] == 0 {
 			continue
 		}
-		total += distance(position, value) + 6*(counts[value]-1)
-		position = value
+		total += distance(position, target) + len(cycle)*(counts[target]-1)
+		position = target
 	}
 
 	return total
 }
 
 func distance(from, to int) int {
-	return (to-from+5)%6 + 1
+	return (to-from+len(cycle)-1)%len(cycle) + 1
 }

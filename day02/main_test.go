@@ -7,8 +7,8 @@ import (
 
 func TestTotalDistance(t *testing.T) {
 	examples := []struct {
-		program string
-		want    int
+		input string
+		want  int
 	}{
 		{"obbvb", 16},
 		{"roygbv", 11},
@@ -17,8 +17,8 @@ func TestTotalDistance(t *testing.T) {
 	}
 
 	for _, example := range examples {
-		t.Run(example.program, func(t *testing.T) {
-			got := totalDistance(parse(strings.NewReader(example.program)))
+		t.Run(example.input, func(t *testing.T) {
+			got := totalDistance(parse(strings.NewReader(example.input)))
 			if got != example.want {
 				t.Errorf("got %d, want %d", got, example.want)
 			}
@@ -28,8 +28,8 @@ func TestTotalDistance(t *testing.T) {
 
 func TestRearrangedTotalDistance(t *testing.T) {
 	examples := []struct {
-		program string
-		want    int
+		input string
+		want  int
 	}{
 		{"rybryb", 32},
 		{"vrvbvg", 33},
@@ -38,8 +38,8 @@ func TestRearrangedTotalDistance(t *testing.T) {
 	}
 
 	for _, example := range examples {
-		t.Run(example.program, func(t *testing.T) {
-			got := rearrangedTotalDistance(parse(strings.NewReader(example.program)))
+		t.Run(example.input, func(t *testing.T) {
+			got := rearrangedTotalDistance(parse(strings.NewReader(example.input)))
 			if got != example.want {
 				t.Errorf("got %d, want %d", got, example.want)
 			}
