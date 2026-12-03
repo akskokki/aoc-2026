@@ -14,17 +14,26 @@ You don't need to explain these again unless I ask. Build on them when explainin
 - `:=` versus `=`, block scoping and shadowing, unused variables and `_`
 - `for` in its three forms (three-part, condition only, `range`), `continue`, `++` as a statement
 - Arrays, structs and composite literals, `type` creating distinct named types
+- Arrays sized by a constant expression (`[len(s)]int`, `[...]int{...}`), compile-time checks on constant indexes, comparing arrays with `==`
 - Values versus references: what copies on assignment and what shares, pointers with `*` and `&`, automatic dereferencing for fields and indexing
-- Slices and maps, but only as an explanation of what shares data. I haven't used them yet
+- Maps: literals, the comma-ok lookup, a missing key reading as the zero value, writing to a nil map panicking, and that the compiler knows nothing about a map's contents
+- Slices: nil slices, `append` and why its result must be assigned back, `make` with a capacity, `range` over slices
+- `range` over an integer, `--` as a statement
+- Package-level `var` and `const`, why maps can't be `const`, named types with `iota` constants and the implicit repetition in `const` blocks
+- `%` with negative numbers (sign follows the left operand), operator precedence and why gofmt drops spaces around tighter-binding operators
+- Functions as values (for example, in a table of structs)
 - Packages as folders, exported names by capitalization, imports
-- `defer`, `os.Open`, `bufio.Scanner`, `strconv.Atoi`, `math.MaxInt` and `math.MinInt`
-- `go run`, the build cache, `go test`, `_test.go` files, benchmarks with `b.Loop()` and how the iteration count scales, `gofmt`
+- `defer`, `os.Open`, `os.ReadFile`, `bufio.Scanner` including `Split(bufio.ScanRunes)`, `strconv.Atoi`, `math.MaxInt` and `math.MinInt`
+- `io.Reader` as an interface that files and `strings.NewReader` both satisfy, `strings.Index`, `bytes.Count` and its SIMD fast path
+- `go run`, the build cache, `gofmt`
+- Testing: `go test ./dayNN` and `-run`, `_test.go` files, table-driven tests with `t.Run` and `t.Errorf`, `testing.TB`, test function names needing `Test` plus an uppercase letter
+- Benchmarks: `b.Loop()` and how the iteration count scales, sub-benchmarks with `b.Run`, `b.SetBytes`, `-benchmem`
 
 ## Project layout
 
 - One Go module (`aoc`) at the root, and one folder per day: `day01`, `day02` and so on. Each holds a `main.go` in `package main` and an `input.txt`.
 - Puzzle inputs differ per user and need my login, so for a new day, create an empty `input.txt` and I'll paste the input in. Inputs are gitignored and must never be committed.
-- Run a day from the repo root with `go run ./dayNN`, so file paths in `main` are relative to the root (`dayNN/input.txt`). `go test` runs inside the day's folder instead.
+- Run a day from the repo root with `go run ./dayNN`, so file paths in `main` are relative to the root (`dayNN/input.txt`). Run tests from the root too, with `go test ./dayNN`. While tests run, the working directory is the day's folder, so file paths in tests are relative to it (`input.txt`).
 - If `go` isn't on your PATH, use `C:\Program Files\Go\bin\go.exe` (or `gofmt.exe`).
 - Commit only when I ask, and don't push unless I ask.
 - Commits for a day's work use the day as a prefix, like a Conventional Commits type: `day 2: pull the distance formula into a shared function`. After the colon comes a short lowercase imperative saying what the commit does. Commits made before this rule don't follow it and stay as they are.
