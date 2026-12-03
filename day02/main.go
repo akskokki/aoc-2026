@@ -10,6 +10,8 @@ import (
 
 const cycle = "roygbv"
 
+var furthestFirst = [...]int{0, 5, 4, 3, 2, 1}
+
 func main() {
 	file, err := os.Open("day02/input.txt")
 	if err != nil {
@@ -62,7 +64,6 @@ func rearrangedTotalDistance(targets []int) int {
 	position := 0
 	total := 0
 
-	furthestFirst := [...]int{0, 5, 4, 3, 2, 1}
 	for _, target := range furthestFirst {
 		if counts[target] == 0 {
 			continue
@@ -72,6 +73,23 @@ func rearrangedTotalDistance(targets []int) int {
 	}
 
 	return total
+}
+
+// For comparison: builds the rearranged program and measures it with part 1.
+func rearrangedTotalDistanceBySlice(targets []int) int {
+	var counts [len(cycle)]int
+	for _, target := range targets {
+		counts[target]++
+	}
+
+	rearranged := make([]int, 0, len(targets))
+	for _, target := range furthestFirst {
+		for range counts[target] {
+			rearranged = append(rearranged, target)
+		}
+	}
+
+	return totalDistance(rearranged)
 }
 
 func distance(from, to int) int {
