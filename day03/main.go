@@ -14,80 +14,85 @@ func main() {
 	}
 	defer file.Close()
 
-	rows, n := readTrees(file)
+	rows, grid := readTrees(file)
 
-	fmt.Println(countSquares(rows, n))
+	fmt.Println(countSquares(rows, grid))
+	fmt.Println(countRotatedSquares(rows, grid))
 }
 
-// readTrees returns, for each row that has at least one tree, the column
-// indices of its trees, along with the length of a row.
-func readTrees(input io.Reader) ([][]int, int) {
+// readTrees returns two views of the map: for each row, the column indices
+// of its trees (empty for rows with none), and a grid where grid[y][x] is
+// true if there is a tree at column x of row y.
+func readTrees(input io.Reader) ([][]int, [][]bool) {
 	var rows [][]int
-	n := 0
+	var grid [][]bool
 
 	scanner := bufio.NewScanner(input)
 	for scanner.Scan() {
 		line := scanner.Text()
-		n = len(line)
 
 		var trees []int
+		gridRow := make([]bool, len(line))
 		for i, c := range line {
 			if c == '#' {
 				trees = append(trees, i)
+				gridRow[i] = true
 			}
 		}
-		if len(trees) > 0 {
-			rows = append(rows, trees)
-		}
+		rows = append(rows, trees)
+		grid = append(grid, gridRow)
 	}
 	if err := scanner.Err(); err != nil {
 		panic(err)
 	}
 
-	// debug
-	fmt.Println("rows:", rows)
-	fmt.Println("n:", n)
-
-	return rows, n
+	return rows, grid
 }
 
-func countSquares(rows [][]int, n int) int {
-	corners := make([][]int, n)
-	for i := range corners {
-		corners[i] = make([]int, n)
-	}
+func countSquares(rows [][]int, grid [][]bool) int {
+	count := 0
 
-	for _, trees := range rows {
+	for y := 0; y < len(rows)-1; y++ {
+		trees := rows[y]
 		for i := range trees {
 			for j := i + 1; j < len(trees); j++ {
-				corners[trees[i]][trees[j]]++
+				side := trees[j] - trees[i]
+				if y+side < len(rows) && grid[y+side][trees[i]] && grid[y+side][trees[j]] {
+					count++
+				}
 			}
 		}
 	}
 
-	total := 0
-	for x := range n {
-		for y := x + 1; y < n; y++ {
-			if corners[x][y] >= 2 {
-				total += sumBelow(corners[x][y])
-			}
-		}
-	}
-
-	// debug
-	fmt.Println("corners:")
-	for _, row := range corners {
-		fmt.Println(row)
-	}
-
-	return total
+	return count
 }
 
-// sumBelow returns 1 + 2 + ... + (v-1).
-func sumBelow(v int) int {
-	sum := 0
-	for i := 1; i < v; i++ {
-		sum += i
+func countRotatedSquares(rows [][]int, grid [][]bool) int {
+	count := 0
+
+	for y1 := 0; y1 < len(rows)-1; y1++ {
+		for _, x1 := range rows[y1] {
+			for y2 := y1; y2 < len(rows); y2++ {
+				for _, x2 := range rows[y2] {
+					if x2 <= x1 {
+						continue
+					}
+
+					dx := x2 - x1
+					dy := y2 - y1
+
+					ya, xa := y1+dx, x1-dy
+					yb, xb := y2+dx, x2-dy
+
+					if ya < len(grid) && xa >= 0 &&
+						yb < len(grid) && xb >= 0 &&
+						grid[ya][xa] && grid[yb][xb] {
+						count++
+					}
+				}
+			}
+		}
 	}
-	return sum
+
+	return count
 }
