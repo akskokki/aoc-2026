@@ -8,26 +8,9 @@ I'm a web developer with a couple of years of work experience and a good few yea
 
 ### Go I've already covered
 
-You don't need to explain these again unless I ask. Build on them when explaining something new.
+My Go knowledge so far is tracked in `go-progress.md`, imported below. Items marked covered don't need explaining again unless I ask. Build on them when explaining something new. Items marked mentioned only came up in passing, so explain them properly when they come up. Anything not in the file I haven't covered yet.
 
-- Multiple return values, named results, and errors as values with `nil`, `panic` and the `if err := ...; err != nil` form
-- `:=` versus `=`, block scoping and shadowing, unused variables and `_`
-- `for` in its three forms (three-part, condition only, `range`), `continue`, `++` as a statement
-- Arrays, structs and composite literals, `type` creating distinct named types
-- Arrays sized by a constant expression (`[len(s)]int`, `[...]int{...}`), compile-time checks on constant indexes, comparing arrays with `==`
-- Values versus references: what copies on assignment and what shares, pointers with `*` and `&`, automatic dereferencing for fields and indexing
-- Maps: literals, the comma-ok lookup, a missing key reading as the zero value, writing to a nil map panicking, and that the compiler knows nothing about a map's contents
-- Slices: nil slices, `append` and why its result must be assigned back, `make` with a capacity, `range` over slices
-- `range` over an integer, `--` as a statement
-- Package-level `var` and `const`, why maps can't be `const`, named types with `iota` constants and the implicit repetition in `const` blocks
-- `%` with negative numbers (sign follows the left operand), operator precedence and why gofmt drops spaces around tighter-binding operators
-- Functions as values (for example, in a table of structs)
-- Packages as folders, exported names by capitalization, imports
-- `defer`, `os.Open`, `os.ReadFile`, `bufio.Scanner` including `Split(bufio.ScanRunes)`, `strconv.Atoi`, `math.MaxInt` and `math.MinInt`
-- `io.Reader` as an interface that files and `strings.NewReader` both satisfy, `strings.Index`, `bytes.Count` and its SIMD fast path
-- `go run`, the build cache, `gofmt`
-- Testing: `go test ./dayNN` and `-run`, `_test.go` files, table-driven tests with `t.Run` and `t.Errorf`, `testing.TB`, test function names needing `Test` plus an uppercase letter
-- Benchmarks: `b.Loop()` and how the iteration count scales, sub-benchmarks with `b.Run`, `b.SetBytes`, `-benchmem`
+@go-progress.md
 
 ## Project layout
 
