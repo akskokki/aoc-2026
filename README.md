@@ -1,6 +1,6 @@
 # advent of code 2026
 
-learning Go by dying [advent of code](https://adventofcode.com/2026) in it.
+learning Go by doing [advent of code](https://adventofcode.com/2026) in it.
 
 i work out the solutions in my head and use voice dictation to give an exact description about the program to an LLM, which writes it in Go and answers my questions about language. this has been a pretty fast and streamlined way to learn Go syntax and capabilites for me, i've been enjoying the process. usually after my initial solution i'll continue chatting about my approach and Go-specific optimisations afterwards.
 
