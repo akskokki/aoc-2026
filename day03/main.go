@@ -57,7 +57,10 @@ func countSquares(rows [][]int, grid [][]bool) int {
 		for i := range trees {
 			for j := i + 1; j < len(trees); j++ {
 				side := trees[j] - trees[i]
-				if y+side < len(rows) && grid[y+side][trees[i]] && grid[y+side][trees[j]] {
+				if y+side >= len(rows) {
+					break
+				}
+				if grid[y+side][trees[i]] && grid[y+side][trees[j]] {
 					count++
 				}
 			}
@@ -72,21 +75,23 @@ func countRotatedSquares(rows [][]int, grid [][]bool) int {
 
 	for y1 := 0; y1 < len(rows)-1; y1++ {
 		for _, x1 := range rows[y1] {
-			for y2 := y1; y2 < len(rows); y2++ {
+			for y2 := y1; y2 < len(rows) && y2-y1 <= x1; y2++ {
 				for _, x2 := range rows[y2] {
 					if x2 <= x1 {
 						continue
 					}
 
 					dx := x2 - x1
+					if y2+dx >= len(grid) {
+						break
+					}
+
 					dy := y2 - y1
 
 					ya, xa := y1+dx, x1-dy
 					yb, xb := y2+dx, x2-dy
 
-					if ya < len(grid) && xa >= 0 &&
-						yb < len(grid) && xb >= 0 &&
-						grid[ya][xa] && grid[yb][xb] {
+					if grid[ya][xa] && grid[yb][xb] {
 						count++
 					}
 				}
